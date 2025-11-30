@@ -1,9 +1,27 @@
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageEnhance
 import numpy as np
 
-def create_glitch_art(image_path, output_path="porsche_front.png", text_width=120):
-    # --- 1. Hazırlık ve Ön İşleme ---
-    original_img = Image.open(image_path).convert('RGBA')
+BACKGROUND_COLOR = (255, 255, 255)      # Arka plan rengi (örn. siyah)
+FOREGROUND_COLOR = (0, 0, 0)  # Ön plan rengi (örn. beyaz)
+from datetime import datetime
+
+def create_glitch_art(image_path, output_path=None, threshold=128):
+    original_img = Image.open(image_path).convert('L')  # Gri tonlara çevir
+    w, h = original_img.size
+    out_img = Image.new('RGB', (w, h), color=BACKGROUND_COLOR)
+    pixels = original_img.load()
+    out_pixels = out_img.load()
+    for y in range(h):
+        for x in range(w):
+            if pixels[x, y] > threshold:
+                out_pixels[x, y] = FOREGROUND_COLOR
+    if output_path is None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_path = f"output_{timestamp}.png"
+    out_img.save(output_path)
+    out_img.show()
+    print(f"Çıktı dosyası oluşturuldu: {output_path}")
+    return
     
     # Arka planı kabaca siyah yapalım (Odak araba olsun)
     # Parlaklığı azaltıp kontrastı artırarak daha dramatik bir görünüm elde ediyoruz
@@ -29,7 +47,7 @@ def create_glitch_art(image_path, output_path="porsche_front.png", text_width=12
     left_part = img_pixelated.convert('1')
 
     # --- 3. Sağ Taraf: ASCII Typo Efekti ("R3" yerine "911" kullanalım) ---
-    chars = ["9", "1", "G", "T", "3"] # Porsche temalı karakterler
+    chars = ["9", "1", "G", "T", "3", "S"] # Porsche temalı karakterler
     aspect_ratio = height / width
     new_height = int(text_width * aspect_ratio * 0.55)
     img_small_for_text = img_dark.resize((text_width, new_height))
