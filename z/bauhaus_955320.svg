@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<g id="layer_black">
+<path d="M0,150.0 L300,150.0" stroke="black" fill="none" stroke-width="8" />
+<path d="M450,750 A150,150 0 0 0 300,750" stroke="black" fill="none" stroke-width="8" />
+<path d="M900.0,600 L900,600.0" stroke="black" fill="none" stroke-width="8" />
+<path d="M914.142135623731,600 L900,614.142135623731" stroke="black" fill="none" stroke-width="8" />
+<path d="M928.2842712474619,600 L900,628.2842712474619" stroke="black" fill="none" stroke-width="8" />
+<path d="M942.4264068711929,600 L900,642.4264068711929" stroke="black" fill="none" stroke-width="8" />
+<path d="M956.5685424949238,600 L900,656.5685424949238" stroke="black" fill="none" stroke-width="8" />
+<path d="M970.7106781186548,600 L900,670.7106781186548" stroke="black" fill="none" stroke-width="8" />
+<path d="M984.8528137423857,600 L900,684.8528137423857" stroke="black" fill="none" stroke-width="8" />
+<path d="M998.9949493661167,600 L900,698.9949493661167" stroke="black" fill="none" stroke-width="8" />
+<path d="M1013.1370849898476,600 L900,713.1370849898476" stroke="black" fill="none" stroke-width="8" />
+<path d="M1027.2792206135787,600 L900,727.2792206135786" stroke="black" fill="none" stroke-width="8" />
+<path d="M1041.4213562373095,600 L900,741.4213562373095" stroke="black" fill="none" stroke-width="8" />
+<path d="M1055.5634918610403,600 L900,755.5634918610405" stroke="black" fill="none" stroke-width="8" />
+<path d="M1069.7056274847714,600 L900,769.7056274847714" stroke="black" fill="none" stroke-width="8" />
+<path d="M1083.8477631085025,600 L900,783.8477631085024" stroke="black" fill="none" stroke-width="8" />
+<path d="M1097.9898987322333,600 L900,797.9898987322333" stroke="black" fill="none" stroke-width="8" />
+<path d="M1112.1320343559642,600 L900,812.1320343559643" stroke="black" fill="none" stroke-width="8" />
+<path d="M1126.2741699796952,600 L900,826.2741699796952" stroke="black" fill="none" stroke-width="8" />
+<path d="M1140.4163056034263,600 L900,840.4163056034262" stroke="black" fill="none" stroke-width="8" />
+<path d="M1154.5584412271571,600 L900,854.5584412271571" stroke="black" fill="none" stroke-width="8" />
+<path d="M1168.700576850888,600 L900,868.700576850888" stroke="black" fill="none" stroke-width="8" />
+<path d="M1182.842712474619,600 L900,882.842712474619" stroke="black" fill="none" stroke-width="8" />
+<path d="M1196.98484809835,600 L900,896.9848480983499" stroke="black" fill="none" stroke-width="8" />
+<path d="M1211.126983722081,600 L900,911.1269837220809" stroke="black" fill="none" stroke-width="8" />
+<path d="M1225.2691193458118,600 L900,925.2691193458118" stroke="black" fill="none" stroke-width="8" />
+<path d="M1239.4112549695428,600 L900,939.4112549695428" stroke="black" fill="none" stroke-width="8" />
+<path d="M1253.553390593274,600 L900,953.5533905932737" stroke="black" fill="none" stroke-width="8" />
+<path d="M1267.6955262170047,600 L900,967.6955262170047" stroke="black" fill="none" stroke-width="8" />
+<path d="M1281.8376618407356,600 L900,981.8376618407356" stroke="black" fill="none" stroke-width="8" />
+<path d="M1295.9797974644666,600 L900,995.9797974644666" stroke="black" fill="none" stroke-width="8" />
+<path d="M1310.1219330881977,600 L900,1010.1219330881975" stroke="black" fill="none" stroke-width="8" />
+<path d="M1324.2640687119285,600 L900,1024.2640687119285" stroke="black" fill="none" stroke-width="8" />
+<path d="M1338.4062043356594,600 L900,1038.4062043356594" stroke="black" fill="none" stroke-width="8" />
+<path d="M1352.5483399593904,600 L900,1052.5483399593904" stroke="black" fill="none" stroke-width="8" />
+<path d="M1366.6904755831215,600 L900,1066.6904755831213" stroke="black" fill="none" stroke-width="8" />
+<path d="M1380.8326112068523,600 L900,1080.8326112068523" stroke="black" fill="none" stroke-width="8" />
+<path d="M300,1200 L600,1200 L300,900 Z" stroke="black" fill="none" stroke-width="8" />
+</g>
+<g id="layer_red">
+<path d="M600,0 L900,0 L600,300 Z" stroke="red" fill="none" stroke-width="8" />
+<path d="M600,750.0 L900,750.0" stroke="red" fill="none" stroke-width="8" />
+<path d="M1050.0,900 L1050.0,1200" stroke="red" fill="none" stroke-width="8" />
+</g>
+<g id="layer_blue">
+<path d="M300,0 A150,150 0 0 1 300,300" stroke="blue" fill="none" stroke-width="8" />
+<path d="M0,450.0 L300,450.0" stroke="blue" fill="none" stroke-width="8" />
+<path d="M600,300 A150,150 0 0 0 750,300" stroke="blue" fill="none" stroke-width="8" />
+<path d="M0,750.0 L300,750.0" stroke="blue" fill="none" stroke-width="8" />
+<path d="M150,1050 A150,150 0 0 0 0,1050" stroke="blue" fill="none" stroke-width="8" />
+</g>
+<g id="layer_yellow">
+<path d="M1050,0 A150,150 0 0 0 1050,300" stroke="yellow" fill="none" stroke-width="8" />
+<path d="M450.0,300 L450.0,600" stroke="yellow" fill="none" stroke-width="8" />
+<path d="M900,450.0 L1200,450.0" stroke="yellow" fill="none" stroke-width="8" />
+<path d="M600,1200 L900,1200 L600,900 Z" stroke="yellow" fill="none" stroke-width="8" />
+</g>
+</svg>

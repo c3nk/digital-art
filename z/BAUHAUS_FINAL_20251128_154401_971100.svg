@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="720pt" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2025-11-28T15:44:01.021823</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 720 
+L 720 720 
+L 720 0 
+L 0 0 
+z
+" style="fill: #f8f8f0"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 388.259522 679.141222 
+L 686.825952 679.141222 
+L 686.825952 380.574792 
+L 388.259522 380.574792 
+z
+" clip-path="url(#p3d99867a17)" style="stroke: #000000; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 190.750775 356.012231 
+C 232.540611 356.012231 272.62447 339.408953 302.174347 309.859077 
+C 331.724224 280.3092 348.327502 240.225341 348.327502 198.435505 
+C 348.327502 156.645668 331.724224 116.561809 302.174347 87.011932 
+C 272.62447 57.462056 232.540611 40.858778 190.750775 40.858778 
+C 148.960938 40.858778 108.877079 57.462056 79.327203 87.011932 
+C 49.777326 116.561809 33.174048 156.645668 33.174048 198.435505 
+C 33.174048 240.225341 49.777326 280.3092 79.327203 309.859077 
+C 108.877079 339.408953 148.960938 356.012231 190.750775 356.012231 
+z
+" clip-path="url(#p3d99867a17)" style="fill: #0044aa; stroke: #000000; stroke-width: 2.8; stroke-linejoin: miter"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3d99867a17">
+   <rect x="0" y="7.68473" width="720" height="704.63054"/>
+  </clipPath>
+ </defs>
+</svg>
