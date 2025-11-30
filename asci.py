@@ -57,6 +57,35 @@ def mask_vertical_3(size, which=0):
     return mask
 
 
+def mask_vertical_weighted(size, weights, which=0):
+    """
+    Görseli verilen yüzde/paylara göre dikey dilimlere bölen maske.
+    weights: [w1, w2, w3] gibi, toplamı 1 veya 100 olabilir.
+    """
+    if not weights or which >= len(weights):
+        raise ValueError("weights listesi geçerli değil")
+    w, h = size
+    weights = [float(abs(wi)) for wi in weights]
+    total = sum(weights)
+    if total == 0:
+        raise ValueError("weights toplamı sıfır olamaz")
+    normalized = [wi / total for wi in weights]
+    edges = [0.0]
+    current = 0.0
+    for frac in normalized:
+        current += frac
+        edges.append(current)
+    edges[-1] = 1.0
+    x0 = int(round(edges[which] * w))
+    x1 = int(round(edges[which + 1] * w))
+    x0 = max(0, min(w, x0))
+    x1 = max(x0, min(w, x1))
+    mask = Image.new("L", (w, h), 0)
+    draw = ImageDraw.Draw(mask)
+    draw.rectangle([x0, 0, x1, h], fill=255)
+    return mask
+
+
 def create_mask(method, size, which=0, direction="right", **kwargs):
     w, h = size
     if method == "parallel_n":
@@ -65,8 +94,11 @@ def create_mask(method, size, which=0, direction="right", **kwargs):
         return mask_parallel_n(size, n=n, which=which, direction=direction, shear_ratio=shear_ratio)
     elif method == "vertical3":
         return mask_vertical_3(size, which=which)
+    elif method == "vertical_weighted":
+        weights = kwargs.get("weights")
+        return mask_vertical_weighted(size, weights=weights, which=which)
     else:
-        raise ValueError("method 'parallel_n' veya 'vertical3' olmalı.")
+        raise ValueError("method 'parallel_n', 'vertical3' veya 'vertical_weighted' olmalı.")
 
 
 def create_stylized_edges(
@@ -206,10 +238,17 @@ def create_combined_effects(
     direction="right",
     n=3,
     shear_ratio=1.0,
+    weights=None,
     show=True,
     output_path=None,
 ):
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    if method == "vertical_weighted":
+        if weights is None or len(weights) != 3:
+            raise ValueError("vertical_weighted için weights örn. [0.2, 0.6, 0.2] şeklinde 3 elemanlı olmalı")
+    else:
+        weights = None  # diğer yöntemlerde kullanılmıyor
 
     ascii_full_path = f"ascii_full_{method}_{ts}.png"
     dither_full_path = f"dither_full_{method}_{ts}.png"
@@ -237,9 +276,9 @@ def create_combined_effects(
         output_path=edge_full_path,
     )
     w, h = ascii_img.size
-    mask0 = create_mask(method, (w, h), which=0, direction=direction, n=n, shear_ratio=shear_ratio)
-    mask1 = create_mask(method, (w, h), which=1, direction=direction, n=n, shear_ratio=shear_ratio)
-    mask2 = create_mask(method, (w, h), which=2, direction=direction, n=n, shear_ratio=shear_ratio)
+    mask0 = create_mask(method, (w, h), which=0, direction=direction, n=n, shear_ratio=shear_ratio, weights=weights)
+    mask1 = create_mask(method, (w, h), which=1, direction=direction, n=n, shear_ratio=shear_ratio, weights=weights)
+    mask2 = create_mask(method, (w, h), which=2, direction=direction, n=n, shear_ratio=shear_ratio, weights=weights)
 
     # Her efekt için kendi 1/3'ünü gösteren masked görselleri oluştur ve kaydet
     bg = Image.new("RGB", (w, h), BACKGROUND_COLOR)
@@ -276,5 +315,7 @@ def create_combined_effects(
 if __name__ == "__main__":
     # Paralelkenar maskesi genişlik sorunu var, ileride iyileştirilecek (TODO)
     # create_combined_effects(method="parallel_n", direction="right", n=3, shear_ratio=1.0)
-    # Şimdilik dikey şeritlerle devam et
-    create_combined_effects(method="vertical3")
+    # Eşit dikey şeritler
+    # create_combined_effects(method="vertical3")
+    # Yüzdesel dikey şeritler (örn. 20-60-20)
+    create_combined_effects(method="vertical_weighted", weights=[24, 56, 20])
